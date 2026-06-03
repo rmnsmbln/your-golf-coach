@@ -1,0 +1,13 @@
+from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    DATABASE_URL: str
+    ANTHROPIC_API_KEY: str
+    CLOUDINARY_URL: str = ""
+    SECRET_KEY: str = "devsecretkey123"
+    APP_ENV: str = "development"
+
+    class Config:
+        env_file = ".env"
+
+settings = Settings()
